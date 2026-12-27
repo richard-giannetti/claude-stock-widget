@@ -10,6 +10,23 @@ It is built for the widget feature of the [Claude](https://claude.ai) iPhone app
 
 *Screenshots use made-up prices and headlines.*
 
+## Why I built this
+
+I hold shares in one US company, but I live in Europe and think in euros. Keeping an eye on them meant juggling two apps every day:
+
+- **Apple's Stocks app** for the clean price, the day's line and the pre-market move.
+- **Yahoo Finance** for the open, low and high, and the news.
+
+Neither answered the questions I actually had when I glanced at my phone:
+
+1. **What is my holding worth right now, in dollars and in euros?** Both apps show the share price. I had to multiply by my number of shares and convert the currency in my head.
+2. **Is the market even open?** Nasdaq moved to trading 23 hours a day, 5 days a week in December 2026. Between overnight, pre-market, regular hours, after-hours and the daily pause, "is it live, and when does it open?" stopped being obvious, especially from another time zone.
+3. **Why is the stock moving today?** This was the big one. The news feeds show every story about the company, most of them irrelevant to today's price. I could never tell which headline, if any, explained a 2% drop.
+
+So I built one widget that answers all three at a glance. It started as a mix of the two apps and grew one request at a time. First came the live intraday line, once I noticed the chart looked "closed" while the market was trading. Then the pre-market move, then the market status and countdown. Last, the news feed gave way to a two-sentence recap by Claude of what is driving the stock today, followed only by the stories behind it.
+
+I built it by describing what I wanted to Claude in plain English, without writing code myself. It's open source in case it saves someone else the two-app juggle.
+
 ## What it shows
 
 - **Your holding's value** in US dollars and in a second currency (euros by default), at the live exchange rate.
