@@ -1,13 +1,14 @@
 // Stock widget for the Claude iPhone app: what your shares are worth in USD and a second currency, the 1-month trend, today's open, low and high, the Nasdaq session (23/5 hours since Dec 6, 2026) with a countdown,
 // the move outside regular hours (pre-market, after-hours, overnight), and why the stock moves today. Data: Yahoo Finance.
 // ===== Your settings: change these 4 lines =====
-const SYMBOL = "AAPL";   // the stock's ticker on Yahoo Finance (US-listed: the market hours below are Nasdaq's)
-const COMPANY = "Apple"; // its name, as the widget writes it
+const SYMBOL = "MSFT";   // the stock's ticker on Yahoo Finance (US-listed: the market hours below are Nasdaq's)
+const COMPANY = "Microsoft"; // its name, as the widget writes it
 const SHARES = 100;      // how many shares you own: the widget shows what they are worth
 const HOME = "EUR";      // your second currency (EUR, GBP, CHF...): the value is also shown in it
 // ================================================
 const Y = "https://query1.finance.yahoo.com", NY = "America/New_York", FX = HOME + "USD=X";
 const HOLDING = new Intl.NumberFormat("en-US").format(SHARES) + " " + COMPANY + " shares";
+const HOLDING_SHORT = new Intl.NumberFormat("en-US").format(SHARES) + " " + SYMBOL + " shares"; // for the small size and the Lock Screen
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light: "#F4F4F4", dark: "#2C2C2C" }, ink = { light: "#1A1A1A", dark: "#EFEFEF" }, gray = { light: "#1A1A1AB3", dark: "#EFEFEFB3" }, accent = ink, muted = { light: "#1A1A1A9E", dark: "#EFEFEF8C" } } = {}) => {
   const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
@@ -185,7 +186,7 @@ widget = {
     if (fam === "small") { const rh = ctx.height - 40 - 24, m = market(ctx.now);
       return VStack(col, List({ id: "small", spacing: 0 },
         VStack({ align: "leading", spacing: 2, height: rh, maxWidth: "infinity", frameAlign: "topLeading" },
-          second(HOLDING, 13),
+          second(HOLDING_SHORT, 13, { minScale: 0.7 }),
           t(money(f.usd, "USD", L, true), 28, "bold", { privacy: true, minScale: 0.7, accentable: true, contentTransition: "numericText" }),
           HStack({ spacing: 4, maxWidth: "infinity" }, t(f.eur ? money(f.eur, HOME, L, true) : "€ –", 13, "semibold", { color: GRAY, privacy: true, minScale: 0.8, fixedSize: true }), Spacer({ minLength: 4 }),
             t(pct(f.day), 13, "semibold", { color: color(f.day), fixedSize: true })),
@@ -195,7 +196,7 @@ widget = {
     const usd = money(f.usd, "USD", L), eur = f.eur ? money(f.eur, HOME, L) : "€ –", big = fam !== "medium";
     const hero = (w, buttons) => HStack({ align: "top", spacing: 12, maxWidth: "infinity" },
       VStack({ align: "leading", spacing: 2, ...LEFT },
-        second(HOLDING, 15),
+        second(HOLDING, 15, { minScale: 0.7 }),
         t(usd, big ? 34 : 28, "bold", { privacy: true, minScale: 0.8, accentable: true, contentTransition: "numericText" }),
         t(eur, 17, "semibold", { color: GRAY, privacy: true, minScale: 0.8 }),
         Spacer({ minLength: 4 }),
@@ -220,7 +221,7 @@ widget = {
     circular: ctx => { const f = facts(ctx.state); return VStack({ spacing: 0 }, Text(SYMBOL, { font: 13, color: "secondary" }), Text(f ? pct(f.day) : "–", { font: 15, weight: "semibold", lineLimit: 1, minScale: 0.6 })); },
     rectangular: ctx => { const s = ctx.state, f = facts(s), m = market(ctx.now), mv = extMove(s, ctx.now);
       return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
-        Text(HOLDING, { font: 15, weight: "semibold", lineLimit: 1 }),
+        Text(HOLDING_SHORT, { font: 15, weight: "semibold", lineLimit: 1, minScale: 0.7 }),
         Text(f ? money(f.usd, "USD", ctx.locale, true) + " · " + (f.eur ? money(f.eur, HOME, ctx.locale, true) : "€ –") : "Getting prices", { font: 15, lineLimit: 1, minScale: 0.6, privacy: true }),
         Text(mv ? mv.kind + " " + pct(mv.p) : (m.kind === "Live" ? "Live" : m.kind) + (f ? " · " + SYMBOL + " " + pct(f.day) : ""), { font: 15, color: "secondary", lineLimit: 1, minScale: 0.6 })); },
     inline: ctx => { const s = ctx.state, f = facts(s), mv = extMove(s, ctx.now);

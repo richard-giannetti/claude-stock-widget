@@ -45,13 +45,13 @@ You need an iPhone or iPad on iOS 26.4 or later and the newest Claude app with w
 1. Download [`src/widget.js`](src/widget.js) and [`src/widget.json`](src/widget.json).
 2. Open the top of `widget.js` and change the settings:
    ```js
-   const SYMBOL = "AAPL";   // the stock's ticker on Yahoo Finance
-   const COMPANY = "Apple"; // its name, as the widget writes it
+   const SYMBOL = "MSFT";   // the stock's ticker on Yahoo Finance
+   const COMPANY = "Microsoft"; // its name, as the widget writes it
    const SHARES = 100;      // how many shares you own
    const HOME = "EUR";      // your second currency (EUR, GBP, CHF...)
    ```
    Or skip this step and tell Claude your numbers in step 3.
-3. In the Claude app on your iPhone, start a new chat, attach both files and write something like: *"Make this into my Home Screen widget. Use MSFT, Microsoft, 50 shares, GBP."*
+3. In the Claude app on your iPhone, start a new chat, attach both files and write something like: *"Make this into my Home Screen widget. Use GOOGL, Alphabet, 50 shares, GBP."*
 4. Claude builds the widget in that chat. Add it to your Home Screen: touch and hold an empty spot, tap Edit, then Add Widget, choose Claude, then pick this widget.
 
 ## How it works
